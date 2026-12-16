@@ -1,6 +1,10 @@
+<p align="center"><b>简体中文</b>　·　<a href="README.en.md"><b>English</b></a></p>
+
 <p align="center">
   <img src="cover.png" width="100%" alt="Win7 AI Assistant · 给旧电脑的轻量 AI 助手">
 </p>
+
+<p align="center">A native AI assistant for 32-bit Windows 7. One 124 KiB executable, with a browser only when you need the web.<br><a href="README.en.md">Read the English guide →</a></p>
 
 <p align="center">
   <b><a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/download/v0.1.0/Win7Assistant.exe">下载 EXE · 124 KiB</a></b>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/tag/v0.1.0">版本说明与校验值</a>　 ·　 <a href="使用说明.md">使用手册</a>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/issues">反馈问题</a>
