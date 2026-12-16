@@ -1,0 +1,112 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Win7 电脑助手" Width="1188" Height="773" MinWidth="780" MinHeight="550" WindowStartupLocation="CenterScreen"
+ Background="White" Foreground="#18223A" FontFamily="Microsoft YaHei, SimSun" FontSize="14" SnapsToDevicePixels="True">
+ <Window.Resources>
+  <Style x:Key="btn" TargetType="Button">
+   <Setter Property="Foreground" Value="#364259"/><Setter Property="Background" Value="Transparent"/>
+   <Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="12,7"/>
+   <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Grid><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9"/>
+     <Border Name="glow" CornerRadius="9"/><ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+    </Grid>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="glow" Property="Background" Value="#11365FE8"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="#829FFF"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="glow" Property="Background" Value="#22052891"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+    </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Button" BasedOn="{StaticResource btn}"/>
+  <Style x:Key="primary" TargetType="Button" BasedOn="{StaticResource btn}"><Setter Property="Background" Value="#375BEA"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style x:Key="card" TargetType="Button" BasedOn="{StaticResource btn}">
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="BorderBrush" Value="#DFE5F0"/><Setter Property="Padding" Value="15,14"/><Setter Property="Margin" Value="5,0"/>
+  </Style>
+  <Style TargetType="TextBox"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Foreground" Value="#202B42"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+  <Style x:Key="field" TargetType="Border"><Setter Property="CornerRadius" Value="7"/><Setter Property="BorderBrush" Value="#D4DDED"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="9,7"/><Setter Property="Margin" Value="0,5,0,13"/></Style>
+  <Style x:Key="caption" TargetType="TextBlock"><Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="#66758E"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/></Style>
+  <Style x:Key="line" TargetType="Path"><Setter Property="Stroke" Value="#52627F"/><Setter Property="StrokeThickness" Value="1.6"/><Setter Property="StrokeLineJoin" Value="Round"/><Setter Property="StrokeStartLineCap" Value="Round"/><Setter Property="StrokeEndLineCap" Value="Round"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+ </Window.Resources>
+ <Grid Background="White">
+  <Grid Name="Shell">
+   <Grid.ColumnDefinitions><ColumnDefinition Name="NavCol" Width="232"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Background="#F4F6FB" BorderBrush="#E7EBF3" BorderThickness="0,0,1,0">
+    <Grid Margin="15,0">
+     <Grid.RowDefinitions><RowDefinition Height="72"/><RowDefinition Height="42"/><RowDefinition Height="60"/><RowDefinition Height="35"/><RowDefinition/><RowDefinition Height="112"/></Grid.RowDefinitions>
+     <StackPanel Orientation="Horizontal" Margin="5,0" VerticalAlignment="Center"><Image Name="Brand" Height="35" Width="35"/><TextBlock FontWeight="Bold" FontSize="18" Margin="9,0,0,0" VerticalAlignment="Center">电脑助手</TextBlock></StackPanel>
+     <Button Grid.Row="1" Name="NewChat" Style="{StaticResource primary}" ToolTip="Ctrl + N"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource line}" Stroke="White" Data="M 0,7 H 14 M 7,0 V 14"/><TextBlock Margin="10,0,0,0">新建对话</TextBlock></StackPanel></Button>
+     <Border Grid.Row="2" Background="White" CornerRadius="8" Margin="0,14,0,7" BorderBrush="#E1E6F1" BorderThickness="1"><Grid Margin="11,0"><Path HorizontalAlignment="Left" Style="{StaticResource line}" Data="M 12,6 A 5.5,5.5 0 1 1 1,6 A 5.5,5.5 0 1 1 12,6 M 10.5,10 L 15,15"/><TextBlock Name="SearchHint" Margin="25,0,0,0" IsHitTestVisible="False" VerticalAlignment="Center" Foreground="#8793A8" FontSize="13">搜索对话标题</TextBlock><TextBox Name="Search" Margin="23,0,0,0" FontSize="13"/></Grid></Border>
+     <TextBlock Grid.Row="3" Style="{StaticResource caption}" Margin="7,0" VerticalAlignment="Center">历史对话</TextBlock>
+     <Grid Grid.Row="4"><TextBlock Name="Empty" Margin="7,12" Style="{StaticResource caption}">还没有对话</TextBlock><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Name="History"/></ScrollViewer></Grid>
+     <Border Grid.Row="5" BorderThickness="0,1,0,0" BorderBrush="#E1E6F0" Padding="0,11"><UniformGrid Columns="1">
+      <Button Name="Plugins" HorizontalContentAlignment="Stretch" Padding="8,5"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource line}" Data="M 1,1 H 8 V 8 H 1 Z M 1,12 H 8 V 19 H 1 Z M 12,12 H 19 V 19 H 12 Z M 12,5 H 20 M 16,1 V 9"/><TextBlock Margin="11,0,0,0">插件管理</TextBlock></StackPanel></Button>
+      <Button Name="Settings" HorizontalContentAlignment="Stretch" Padding="8,5"><DockPanel><Path DockPanel.Dock="Left" Style="{StaticResource line}" Data="M 1,4 H 6 M 10,4 H 19 M 1,14 H 12 M 16,14 H 19 M 10,4 A 2.5,2.5 0 1 1 5,4 A 2.5,2.5 0 1 1 10,4 M 16,14 A 2.5,2.5 0 1 1 11,14 A 2.5,2.5 0 1 1 16,14"/><TextBlock Name="State" DockPanel.Dock="Right" Style="{StaticResource caption}" VerticalAlignment="Center"/><TextBlock VerticalAlignment="Center" Margin="11,0,0,0">接口设置</TextBlock></DockPanel></Button></UniformGrid></Border>
+    </Grid>
+   </Border>
+   <Grid Grid.Column="1">
+    <Grid.RowDefinitions><RowDefinition Height="61"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border BorderBrush="#EDF0F6" BorderThickness="0,0,0,1" Padding="16,0"><DockPanel VerticalAlignment="Center">
+     <Button DockPanel.Dock="Left" Name="ToggleNav" ToolTip="显示或隐藏侧栏" Padding="9"><Path Style="{StaticResource line}" Data="M 2,1 H 16 Q 18,1 18,3 V 14 Q 18,16 16,16 H 2 Q 0,16 0,14 V 3 Q 0,1 2,1 M 6,1 V 16"/></Button>
+     <Button Name="Delete" DockPanel.Dock="Right" Content="删除对话" Visibility="Collapsed" Foreground="#8A5260" FontSize="13"/>
+     <Button Name="ModelBtn" HorizontalAlignment="Left" ToolTip="更换模型或接口"><StackPanel Orientation="Horizontal"><TextBlock Name="ModelText" FontWeight="Bold" MaxWidth="280" TextTrimming="CharacterEllipsis"/><Path Data="M 0,0 L 5,5 10,0" Margin="10,0,0,0" Style="{StaticResource line}"/></StackPanel></Button>
+    </DockPanel></Border>
+    <Grid Grid.Row="1">
+     <ScrollViewer Name="Feed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="24,10,24,0"><StackPanel Name="Messages" MaxWidth="750"/></ScrollViewer>
+     <Grid Name="Welcome" Margin="18,0" MaxWidth="690" VerticalAlignment="Center">
+      <StackPanel>
+       <Image Name="Hero" Height="62" Width="62"/>
+       <TextBlock TextAlignment="Center" Margin="0,14,0,8" FontSize="27" FontWeight="Bold">有什么任务交给我？</TextBlock>
+       <TextBlock Name="Intro" TextAlignment="Center" TextWrapping="Wrap" Foreground="#64728D" Margin="0,0,0,25"/>
+       <UniformGrid Rows="1" Columns="3">
+        <Button Name="Draft" Style="{StaticResource card}"><StackPanel><Path Style="{StaticResource line}" Stroke="#375BEA" Data="M 15,8 A 7,7 0 1 1 1,8 A 7,7 0 1 1 15,8 M 13,13 L 19,19"/><TextBlock FontWeight="Bold" Margin="0,9,0,4">联网搜索</TextBlock><TextBlock Style="{StaticResource caption}">查找资料与来源</TextBlock></StackPanel></Button>
+        <Button Name="Summarize" Style="{StaticResource card}"><StackPanel><Path Style="{StaticResource line}" Stroke="#008977" Data="M 1,1 H 20 V 17 H 1 Z M 1,6 H 20 M 4,3.5 H 7"/><TextBlock FontWeight="Bold" Margin="0,9,0,4">浏览网页</TextBlock><TextBlock Style="{StaticResource caption}">读取网页并总结要点</TextBlock></StackPanel></Button>
+        <Button Name="Plan" Style="{StaticResource card}"><StackPanel><Path Style="{StaticResource line}" Stroke="#8D56D7" Data="M 1,1 H 21 V 14 H 1 Z M 11,14 V 18 M 6,18 H 16"/><TextBlock FontWeight="Bold" Margin="0,9,0,4">操作电脑</TextBlock><TextBlock Style="{StaticResource caption}">打开应用和填写内容</TextBlock></StackPanel></Button>
+       </UniformGrid>
+      </StackPanel>
+     </Grid>
+    </Grid>
+    <Grid Grid.Row="2" Margin="24,5,24,14"><StackPanel MaxWidth="770">
+     <TextBlock Name="Notice" TextWrapping="Wrap" Foreground="#B14538" Margin="4,0,4,8" FontSize="13" Visibility="Collapsed"/>
+     <Border Name="Composer" Padding="15,12,10,10" BorderBrush="#CFD8E9" BorderThickness="1" CornerRadius="15" Background="#FBFCFF">
+      <StackPanel><Grid><TextBlock Name="Hint" Text="输入消息…" IsHitTestVisible="False" Foreground="#8491A8" Margin="3,2" FontSize="15"/><TextBox Name="Input" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" FontSize="15" MinHeight="43" MaxHeight="125" MaxLength="16000"/></Grid>
+       <DockPanel Margin="3,4,0,0"><Button Name="Send" DockPanel.Dock="Right" Padding="13,7" Style="{StaticResource primary}"><StackPanel Orientation="Horizontal"><TextBlock Name="SendText">发送</TextBlock><Path Name="Arrow" Style="{StaticResource line}" Margin="8,0,0,0" Stroke="White" Data="M 0,6 L 6,0 12,6 M 6,0 V 13"/></StackPanel></Button>
+        <Button Name="Mode" DockPanel.Dock="Left" Padding="10,5" FontSize="13" Foreground="#365ADC" Background="#EAF0FF" ToolTip="切换对话与智能体模式"/>
+        <Button Name="QuickTools" DockPanel.Dock="Left" Padding="9,5" Margin="4,0" FontSize="13" Content="插件"/>
+        <TextBlock Name="Status" VerticalAlignment="Center" Style="{StaticResource caption}" Text="Enter 发送    ·    Shift + Enter 换行"/>
+       </DockPanel></StackPanel>
+     </Border>
+    </StackPanel></Grid>
+   </Grid>
+  </Grid>
+  <Grid Name="ToolsOverlay" Background="#550E1B37" Visibility="Collapsed">
+   <Border Width="490" VerticalAlignment="Stretch" HorizontalAlignment="Right" Background="White" Padding="24,18">
+    <DockPanel><DockPanel DockPanel.Dock="Top" Margin="0,0,0,14"><Button Name="CloseTools" DockPanel.Dock="Right" Content="完成" Style="{StaticResource primary}"/><TextBlock FontSize="21" VerticalAlignment="Center" FontWeight="Bold">插件管理</TextBlock></DockPanel>
+     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,10,0">
+      <TextBlock Foreground="#63718A" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,10">智能体最多连续执行 8 步。工具结果会发给你设置的模型；纯对话模式不调用工具。</TextBlock>
+      <Border Style="{StaticResource field}" Padding="14"><StackPanel><CheckBox Name="UseSearch" Content="联网搜索" FontWeight="Bold"/><TextBlock TextWrapping="Wrap" Foreground="#63718A" FontSize="13" Margin="19,6,0,0">通过独立浏览器搜索必应并提取结果。输入 /搜索 关键词 可直接使用，无需 API。</TextBlock></StackPanel></Border>
+      <Border Style="{StaticResource field}" Padding="14"><StackPanel><CheckBox Name="UseWeb" Content="浏览器操作" FontWeight="Bold"/><TextBlock TextWrapping="Wrap" Foreground="#63718A" FontSize="13" Margin="19,6,0,0">打开公网网页、阅读、点击和填写普通输入框。使用助手专用配置，不连接日常标签页。输入 /网页 网址 可直接读取。</TextBlock><Button Name="EndBrowser" HorizontalAlignment="Left" Margin="14,5,0,0" Content="关闭助手浏览器"/></StackPanel></Border>
+      <Border Style="{StaticResource field}" Padding="14"><StackPanel><CheckBox Name="UseDesktop" Content="电脑操作" FontWeight="Bold"/><TextBlock TextWrapping="Wrap" Foreground="#63718A" FontSize="13" Margin="19,6,0,0">启动记事本、计算器，查看窗口和控件，操作按钮及记事本文本框。读取其他窗口和写入前会请求确认。直接试试 /窗口 或 /打开 记事本。</TextBlock></StackPanel></Border>
+      <DockPanel Margin="0,8"><Button Name="Import" DockPanel.Dock="Right" Content="导入 JSON" Background="#EFF3FE" Foreground="#365ADC"/><TextBlock VerticalAlignment="Center" FontWeight="Bold">自定义插件</TextBlock></DockPanel>
+      <TextBlock Foreground="#63718A" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,10">导入网址模板后输入 /插件名 关键词。只支持 HTTPS 查询模板，不运行脚本。</TextBlock><StackPanel Name="AddonList"/>
+     </StackPanel></ScrollViewer>
+    </DockPanel>
+   </Border>
+  </Grid>
+  <Grid Name="Overlay" Background="#550E1B37" Visibility="Collapsed">
+   <Border Width="460" VerticalAlignment="Center" Background="White" CornerRadius="15" Padding="26,21">
+    <StackPanel>
+     <TextBlock FontSize="20" FontWeight="Bold" Margin="0,0,0,6">接口设置</TextBlock>
+     <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#63718A" Margin="0,0,0,17">填写你的 OpenAI 兼容服务信息。聊天内容会发到下方地址。</TextBlock>
+     <TextBlock>接口地址</TextBlock><Border Style="{StaticResource field}"><Grid><TextBlock Name="UrlHint" Foreground="#8491A8" Margin="2,0" IsHitTestVisible="False">https://你的服务地址/v1</TextBlock><TextBox Name="Url" MaxLength="1500"/></Grid></Border>
+     <TextBlock>API Key</TextBlock><Border Style="{StaticResource field}"><Grid><TextBlock Name="KeyHint" Foreground="#8491A8" Margin="2,0" IsHitTestVisible="False">输入密钥</TextBlock><PasswordBox Name="Key" MaxLength="4096" Background="Transparent" BorderThickness="0"/></Grid></Border>
+     <TextBlock>模型名称</TextBlock><Border Style="{StaticResource field}"><TextBox Name="Model" MaxLength="180"/></Border>
+     <CheckBox Name="Stream" Margin="0,0,0,8" Content="流式显示回复"/>
+     <TextBlock FontSize="12" Foreground="#63718A" TextWrapping="Wrap">密钥由当前 Windows 账户加密保存；对话保存在本机。更换服务地址需要重新输入密钥。</TextBlock>
+     <TextBlock Name="ConfigError" FontSize="12" TextWrapping="Wrap" Foreground="#B14538" Margin="0,6"/>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Button Name="Cancel" Content="取消" Margin="0,0,9,0"/><Button Name="Save" Content="保存设置" Style="{StaticResource primary}"/></StackPanel>
+    </StackPanel>
+   </Border>
+  </Grid>
+ </Grid>
+</Window>
