@@ -1,13 +1,13 @@
-<p align="center"><b>简体中文</b>　·　<a href="README.en.md"><b>English</b></a></p>
+<p align="center"><b>简体中文</b>　·　<a href="README.en.md"><b>English edition</b></a>　·　<a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/download/v0.2.0/Win7Assistant-en.exe"><b>Download English EXE</b></a></p>
 
 <p align="center">
   <img src="cover.png" width="100%" alt="Win7 AI Assistant · 给旧电脑的轻量 AI 助手">
 </p>
 
-<p align="center">A native AI assistant for 32-bit Windows 7. One 124 KiB executable, with a browser only when you need the web.<br><a href="README.en.md">Read the English guide →</a></p>
+<p align="center">A native AI assistant for 32-bit Windows 7. One executable, with a browser only when you need the web.<br><a href="README.en.md"><b>English guide &amp; screenshots</b></a>　·　<a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/download/v0.2.0/Win7Assistant-en.exe"><b>Download English EXE · 148 KiB</b></a></p>
 
 <p align="center">
-  <b><a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/download/v0.1.0/Win7Assistant.exe">下载 EXE · 124 KiB</a></b>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/tag/v0.1.0">版本说明与校验值</a>　 ·　 <a href="使用说明.md">使用手册</a>　 ·　 <a href="#开发用量">开发 Token 消耗</a>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/issues">反馈问题</a>
+  <b><a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/download/v0.2.0/Win7Assistant.exe">下载中文版 EXE · 132 KiB</a></b>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/tag/v0.2.0">版本说明与校验值</a>　 ·　 <a href="使用说明.md">使用手册</a>　 ·　 <a href="#开发用量">开发 Token 消耗</a>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/issues">反馈问题</a>
 </p>
 
 ## 让旧电脑也能用上 AI
@@ -19,7 +19,7 @@
 ![软件首页：左侧为历史记录与插件管理，右侧为搜索、网页和桌面任务入口](welcome.png)
 
 > [!IMPORTANT]
-> **v0.1.0 是预览版。** 目标系统为 Windows 7 SP1 x86，需 .NET Framework 3.5.1、WPF 与 TLS 1.2 支持。已在 Windows 10 的 32 位进程中测试，并非所有 Win7 环境都已验证。124 KiB 指程序文件大小，不是内存占用。程序未做代码签名。
+> **v0.2.0 是预览版。** 中英文客户端共用设置与历史记录，切换前请退出另一版本。目标系统为 Windows 7 SP1 x86，需 .NET Framework 3.5.1、WPF 与 TLS 1.2 支持。已在 Windows 10 的 32 位进程中测试，尚未在 Win7 实机验证。下载大小不是内存占用。程序未做代码签名。
 
 ## 第一次使用
 
@@ -64,6 +64,10 @@
 
 ## 开发用量
 
+**v0.2.0 新增 3,874,733 个 Token**：输入 3,862,860（其中缓存命中 3,763,248），输出 11,873。统计截至英文版通过测试时的开发快照，不含后续发布操作。
+
+从 v0.2.0 起，[逐版 Token 记录](TOKEN_USAGE.md) 单独列出每次更新新增的输入、缓存命中、未命中、输出和合计。缓存命中已含在输入中，不重复相加。
+
 从比较技术方案到打包 **v0.1.0**，我用 DeepSeek Harness 记录了 **7,931,291 个 Token**。其中，WPF 实现、测试与打包用了 **6,894,459 个**。这些是开发时的模型用量，不是运行助手一次的消耗。
 
 | 阶段 | 输入 Token | 其中缓存命中 | 输出 Token | 合计 |
@@ -79,7 +83,7 @@
 在 Windows 上启用 .NET Framework 3.5，确保有对应的 C# 编译器及 v3.0、v3.5 引用程序集。在项目根目录执行：
 
 ```powershell
-# 生成 out\Win7Assistant.exe
+# 生成 out\Win7Assistant.exe 和 out\Win7Assistant-en.exe
 powershell -File .\build.ps1
 
 # 运行本地模拟 API、WPF 窗口、权限与停止测试

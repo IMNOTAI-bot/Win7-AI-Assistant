@@ -22,7 +22,7 @@ class Config {
     public static string Normalize(string raw){
         Uri u;
         if(!Uri.TryCreate(raw.Trim(),UriKind.Absolute,out u)||u.UserInfo!=""||u.Query!=""||u.Fragment!=""||
-           (u.Scheme!="https" && !(u.Scheme=="http" && u.IsLoopback))) throw new Exception("请输入 HTTPS 接口地址（本机服务可用 HTTP），不要附带密钥或查询参数。");
+           (u.Scheme!="https" && !(u.Scheme=="http" && u.IsLoopback))) throw new Exception(Ui.InvalidUrl);
         string url=u.AbsoluteUri.TrimEnd('/');
         if(url.EndsWith("/chat/completions",StringComparison.OrdinalIgnoreCase))return url;
         return url+(u.AbsolutePath=="/"?"/v1":"")+"/chat/completions";
@@ -35,7 +35,7 @@ class Msg {
     public Msg(){} public Msg(string r,string c){role=r;content=c;}
 }
 class Session {
-    public string Id=Guid.NewGuid().ToString("N"); public string Title="新建对话";
+    public string Id=Guid.NewGuid().ToString("N"); public string Title=Ui.NewChat;
     public List<Msg> Items=new List<Msg>();
     public List<Msg> Context(){
         List<Msg> result=new List<Msg>(); int n=0;
@@ -59,7 +59,7 @@ class Store {
     public List<Session> List(){
         List<Session> a=new List<Session>(); FileInfo[] files=new DirectoryInfo(Root).GetFiles("*.chat");
         Array.Sort(files,delegate(FileInfo x,FileInfo y){return y.LastWriteTimeUtc.CompareTo(x.LastWriteTimeUtc);});
-        foreach(FileInfo f in files){try{using(StreamReader r=f.OpenText()){a.Add(new Session{Id=Path.GetFileNameWithoutExtension(f.Name),Title=Json.Read<string>(r.ReadLine())??"对话"});}}catch(Exception){continue;}}
+        foreach(FileInfo f in files){try{using(StreamReader r=f.OpenText()){a.Add(new Session{Id=Path.GetFileNameWithoutExtension(f.Name),Title=Json.Read<string>(r.ReadLine())??Ui.Untitled});}}catch(Exception){continue;}}
         return a;
     }
     public Session Open(Session s){using(StreamReader r=File.OpenText(FileName(s.Id+".chat"))){r.ReadLine();s.Items=Json.Read<List<Msg>>(r.ReadToEnd());return s;}}
@@ -69,27 +69,27 @@ class Job {
     public void Stop(){Stopped=true;HttpWebRequest r=request;if(r!=null)r.Abort();}
     public void Check(){if(Stopped)throw new OperationCanceledException();}
     static string Extract(string raw,bool stream){
-        Map obj=Json.Read<Map>(raw);if(obj==null||!obj.ContainsKey("choices"))throw new Exception("接口没有返回聊天内容，请检查模型、额度和接口路径。");
+        Map obj=Json.Read<Map>(raw);if(obj==null||!obj.ContainsKey("choices"))throw new Exception(Ui.MissingChoices);
         System.Collections.IList a=obj["choices"] as System.Collections.IList;if(a==null||a.Count==0)return "";
         Map first=(Map)a[0];object data;if(!first.TryGetValue(stream?"delta":"message",out data))return "";
         return Json.Get(data as Map,"content");
     }
     public static string Decode(StreamReader r,bool stream,Action<string> progress){
-        if(!stream){string text=Extract(r.ReadToEnd(),false);if(String.IsNullOrEmpty(text))throw new Exception("接口返回了空消息。");return text;}
+        if(!stream){string text=Extract(r.ReadToEnd(),false);if(String.IsNullOrEmpty(text))throw new Exception(Ui.EmptyReply);return text;}
         StringBuilder b=new StringBuilder();string line;int last=Environment.TickCount;
         while((line=r.ReadLine())!=null){
             if(line.StartsWith("{" ) && b.Length==0)return Extract(line,false);
             if(!line.StartsWith("data:"))continue;string value=line.Substring(5).Trim();if(value=="[DONE]")break;if(value=="")continue;
-            b.Append(Extract(value,true));if(b.Length>500000)throw new Exception("回复过长，请缩小问题范围。");
+            b.Append(Extract(value,true));if(b.Length>500000)throw new Exception(Ui.TooLong);
             if(progress!=null && Environment.TickCount-last>75){progress(b.ToString());last=Environment.TickCount;}
         }
-        if(b.Length==0)throw new Exception("没有收到回复，请尝试关闭流式显示。");return b.ToString();
+        if(b.Length==0)throw new Exception(Ui.NoReply);return b.ToString();
     }
     public string Ask(Config c,List<Msg> msgs,bool stream,Action<string> progress){
         Check();string endpoint=Config.Normalize(c.Endpoint);
         if(endpoint.StartsWith("https:")){
             try{ServicePointManager.SecurityProtocol=(SecurityProtocolType)3072;}
-            catch(NotSupportedException){throw new Exception("当前 .NET 不支持 TLS 1.2，请先更新 Win7 SP1 和 .NET 3.5 的 TLS 补丁，未发送密钥。");}
+            catch(NotSupportedException){throw new Exception(Ui.Tls);}
         }
         HttpWebRequest h=(HttpWebRequest)WebRequest.Create(endpoint);request=h;
         h.Method="POST";h.AllowAutoRedirect=false;h.Timeout=120000;h.ReadWriteTimeout=120000;h.ContentType="application/json; charset=utf-8";
@@ -99,15 +99,15 @@ class Job {
         try{
             Check();using(Stream s=h.GetRequestStream()){s.Write(body,0,body.Length);}
             using(HttpWebResponse resp=(HttpWebResponse)h.GetResponse()){
-                if((int)resp.StatusCode>=300)throw new Exception("接口发生重定向，请直接填写最终接口地址。");
+                if((int)resp.StatusCode>=300)throw new Exception(Ui.Redirect);
                 using(StreamReader r=new StreamReader(resp.GetResponseStream(),Encoding.UTF8)){
                     return Decode(r,stream && resp.ContentType.IndexOf("application/json",StringComparison.OrdinalIgnoreCase)<0,progress);
                 }
             }
         }catch(WebException e){Check();HttpWebResponse resp=e.Response as HttpWebResponse;
-            if(resp==null)throw new Exception("无法连接接口（"+e.Status+"），请检查网络、证书和 TLS 1.2 支持。");
-            using(resp){int code=(int)resp.StatusCode;throw new Exception("接口返回 HTTP "+code+"："+(code==401||code==403?"请核对密钥与权限。":code==429?"请求过多或余额不足。":"请检查模型名称、接口路径和服务状态。"));}
-        }catch(ArgumentException){throw new Exception("无法解析接口响应，请检查是否兼容 Chat Completions。");}
+            if(resp==null)throw new Exception(Ui.Connect+e.Status+Ui.Network);
+            using(resp){int code=(int)resp.StatusCode;throw new Exception(Ui.Http+code+Ui.Separator+(code==401||code==403?Ui.Auth:code==429?Ui.Limit:Ui.Service));}
+        }catch(ArgumentException){throw new Exception(Ui.Parse);}
         finally{request=null;}
     }
 }
