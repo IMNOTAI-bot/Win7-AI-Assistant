@@ -7,7 +7,7 @@
 <p align="center">A native AI assistant for 32-bit Windows 7. One 124 KiB executable, with a browser only when you need the web.<br><a href="README.en.md">Read the English guide →</a></p>
 
 <p align="center">
-  <b><a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/download/v0.1.0/Win7Assistant.exe">下载 EXE · 124 KiB</a></b>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/tag/v0.1.0">版本说明与校验值</a>　 ·　 <a href="使用说明.md">使用手册</a>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/issues">反馈问题</a>
+  <b><a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/download/v0.1.0/Win7Assistant.exe">下载 EXE · 124 KiB</a></b>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/tag/v0.1.0">版本说明与校验值</a>　 ·　 <a href="使用说明.md">使用手册</a>　 ·　 <a href="#开发用量">开发 Token 消耗</a>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/issues">反馈问题</a>
 </p>
 
 ## 让旧电脑也能用上 AI
@@ -61,6 +61,18 @@
 - API Key 使用当前 Windows 账户的 DPAPI 加密。聊天记录、配置与助手浏览器数据保存在 `%LOCALAPPDATA%\Win7AssistantWpf`，**聊天记录未加密**。不要上传这个目录。
 - 网页内容不一定可信。核对每一次确认弹窗，不要在旧系统上处理密码、支付或敏感账号。按 `Esc` 可以停止后续步骤，但不能撤销已执行的操作。
 - 服务端证书错误或 TLS 不兼容时，请更新系统补丁和根证书，勿关闭证书校验。更换服务商后建议新建对话。
+
+## 开发用量
+
+从比较技术方案到打包 **v0.1.0**，我用 DeepSeek Harness 记录了 **7,931,291 个 Token**。其中，WPF 实现、测试与打包用了 **6,894,459 个**。这些是开发时的模型用量，不是运行助手一次的消耗。
+
+| 阶段 | 输入 Token | 其中缓存命中 | 输出 Token | 合计 |
+| --- | ---: | ---: | ---: | ---: |
+| 2026-12-15 · 方案调研与选型 | 1,032,319 | 984,856 | 4,513 | 1,036,832 |
+| 2026-12-16 · WPF 实现、测试与打包 | 6,857,007 | 6,736,530 | 37,452 | 6,894,459 |
+| **合计** | **7,889,326** | **7,721,386** | **41,965** | **7,931,291** |
+
+合计为每次请求的输入与输出之和。多轮开发会反复传入上下文，**97.87% 的输入命中了缓存**，已计入输入列。未命中的输入为 167,940 个 Token。统计不含早期 Python 原型、接口配置答疑、GitHub 发布及个人主页制作。
 
 ## 从源码构建
 

@@ -3,7 +3,7 @@
 <p align="center"><img src="cover.png" width="100%" alt="Win7 AI Assistant — a lightweight desktop client for older Windows PCs"></p>
 
 <p align="center">
-  <b><a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/download/v0.1.0/Win7Assistant.exe">Download EXE · 124 KiB</a></b>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/tag/v0.1.0">Release notes &amp; checksums</a>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/issues">Report an issue</a>
+  <b><a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/download/v0.1.0/Win7Assistant.exe">Download EXE · 124 KiB</a></b>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/releases/tag/v0.1.0">Release notes &amp; checksums</a>　 ·　 <a href="#development-token-usage">Development token usage</a>　 ·　 <a href="https://github.com/IMNOTAI-bot/Win7-AI-Assistant/issues">Report an issue</a>
 </p>
 
 ## A small AI client for an older PC
@@ -71,6 +71,18 @@ Open **插件管理** (Plugins) to choose what the assistant can access.
 - The API key is protected with Windows DPAPI for the current user. Settings, chat history, and browser data live under `%LOCALAPPDATA%\Win7AssistantWpf`. **Chat history is not encrypted.** Never upload this folder.
 - Web pages can contain untrusted instructions. Check every confirmation dialog. Avoid passwords, payment details, and sensitive accounts on unsupported operating systems.
 - If TLS fails, check the system clock, Windows and .NET updates, and trusted roots. Do not disable certificate validation.
+
+## Development token usage
+
+DeepSeek Harness recorded **7,931,291 tokens** from comparing approaches to packaging **v0.1.0**. Of those, **6,894,459** went into implementing, testing, and packaging the WPF client. These figures measure development work, not the cost of running the app or sending a message.
+
+| Phase | Input tokens | Cached input (included) | Output tokens | Total |
+| --- | ---: | ---: | ---: | ---: |
+| 2026-12-15 · Research and technology selection | 1,032,319 | 984,856 | 4,513 | 1,036,832 |
+| 2026-12-16 · WPF implementation, testing, and packaging | 6,857,007 | 6,736,530 | 37,452 | 6,894,459 |
+| **Total** | **7,889,326** | **7,721,386** | **41,965** | **7,931,291** |
+
+Totals sum input and output across requests. Repeated context accounts for much of the input: **97.87% of input tokens were cache hits**, leaving 167,940 uncached input tokens. These figures exclude the earlier Python prototype, setup support, GitHub publishing, and profile design.
 
 ## Build from source
 
